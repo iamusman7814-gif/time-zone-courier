@@ -1,0 +1,2417 @@
+<!-- Time Zone Courier™ | © 2026 Usman. All Rights Reserved. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="author" content="Usman">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Time Zone Courier™ — by Usman</title>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --bg-grid: rgba(148, 163, 184, 0.06);
+      --card: #1E293B;
+      --card-inner: #0F172A;
+      --card-lip: #0A0F1C;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --top-highlight: rgba(255, 255, 255, 0.14);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent: #F59E0B;
+      --accent-lip: #B45309;
+      --accent-text: #0B1120;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10B981;
+      --emerald-lip: #047857;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --coral: #EF4444;
+      --coral-lip: #B91C1C;
+      --coral-soft: rgba(239, 68, 68, 0.16);
+      --btn-bg: #263348;
+      --btn-lip: #0F172A;
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.45), 0 3px 8px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F1F5F9;
+      --bg-grid: rgba(15, 23, 42, 0.05);
+      --card: #FFFFFF;
+      --card-inner: #F8FAFC;
+      --card-lip: #CBD5E1;
+      --card-border: rgba(15, 23, 42, 0.09);
+      --top-highlight: rgba(255, 255, 255, 0.95);
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --accent: #F59E0B;
+      --accent-lip: #B45309;
+      --accent-text: #0B1120;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --emerald: #10B981;
+      --emerald-lip: #047857;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --coral: #EF4444;
+      --coral-lip: #B91C1C;
+      --coral-soft: rgba(239, 68, 68, 0.14);
+      --btn-bg: #FFFFFF;
+      --btn-lip: #CBD5E1;
+      --shadow-lg: 0 10px 24px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) 12px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Tactile 3D Surfaces */
+    .surface-3d {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-bottom: 4px solid var(--card-lip);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 var(--top-highlight), var(--shadow-lg);
+    }
+
+    .btn-3d {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      border-bottom: 4px solid var(--btn-lip);
+      border-radius: 14px;
+      background: var(--btn-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 var(--top-highlight), var(--shadow-sm);
+      transition: transform 0.07s ease, border-bottom-width 0.07s ease, background-color 0.14s ease, border-color 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: rgba(255, 255, 255, 0.22);
+      border-bottom-color: var(--accent-lip);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), var(--shadow-sm);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.2);
+      border-bottom-color: var(--emerald-lip);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--shadow-sm);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.2);
+      border-bottom-color: var(--coral-lip);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      gap: 8px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ================= HOME SCREEN ================= */
+    .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-card {
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 7vw, 31px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .vehicle-desk-badge {
+      width: 100%;
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    .vehicle-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .vehicle-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .vehicle-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .vehicle-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .vehicle-mult {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-tile {
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .stat-value.gold {
+      color: var(--accent);
+    }
+
+    .desk-board {
+      flex: 1;
+      min-height: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .desk-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .live-dot-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .utc-main-clock {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #070B14;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-bottom: 3px solid #020408;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .utc-main-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+    }
+
+    .utc-main-val {
+      font-size: clamp(22px, 6.2vw, 28px);
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .hub-clock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .hub-tile {
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hub-city {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .hub-time {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .tier-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tier-pill {
+      padding: 6px 4px;
+      border-radius: 9px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .tier-pill.active {
+      background: var(--accent-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--accent);
+    }
+
+    .home-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-start {
+      width: 100%;
+      height: 58px;
+      font-size: 18px;
+      border-radius: 16px;
+    }
+
+    .home-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary-tall {
+      height: 52px;
+      font-size: 14px;
+      flex-direction: column;
+      gap: 2px;
+      position: relative;
+    }
+
+    .btn-subtag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .btn-subtag.done {
+      color: var(--emerald);
+    }
+
+    .notify-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 2px var(--card);
+    }
+
+    .signature-footer {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      opacity: 0.52;
+      padding-top: 2px;
+    }
+
+    /* ================= PLAY SCREEN ================= */
+    .play-topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-pill {
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-bottom: 3px solid var(--card-lip);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .top-pill.grow {
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .cash-text {
+      color: var(--accent);
+    }
+
+    .timer-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-track {
+      flex: 1;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.12s linear, background-color 0.2s ease;
+    }
+
+    .timer-fill.low {
+      background: var(--coral);
+    }
+
+    .timer-num {
+      font-size: 13px;
+      font-weight: 900;
+      min-width: 34px;
+      text-align: right;
+      color: var(--accent);
+    }
+
+    .timer-num.low {
+      color: var(--coral);
+    }
+
+    /* 3D Dispatch Ticket */
+    .dispatch-ticket {
+      flex: 1;
+      min-height: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ticket-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .ticket-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-accent {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .badge-muted {
+      background: var(--card-inner);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+    }
+
+    .badge-streak {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .ticket-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .leg-box {
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .leg-box.target {
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .leg-city-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .flag-xl {
+      font-size: 32px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .leg-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .leg-role {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .leg-city {
+      font-size: clamp(16px, 4.6vw, 20px);
+      font-weight: 900;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .utc-pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .digital-clock {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #070B14;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-bottom: 3px solid #020408;
+      color: var(--accent);
+      font-size: clamp(19px, 5.4vw, 24px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .digital-clock.target-q {
+      color: var(--text-muted);
+      border-color: var(--card-border);
+      background: var(--card);
+      box-shadow: none;
+    }
+
+    .route-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: -2px 0;
+    }
+
+    .route-line {
+      flex: 1;
+      height: 2px;
+      background: var(--card-border);
+      border-radius: 2px;
+    }
+
+    .route-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Dial & Domain Center Display */
+    .single-parcel-box {
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.22);
+      flex: 1;
+    }
+
+    .parcel-flag-huge {
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .parcel-country {
+      font-size: clamp(22px, 6.2vw, 28px);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .parcel-sub {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .domain-tag {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #070B14;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-bottom: 4px solid #020408;
+      color: var(--accent);
+      font-size: clamp(19px, 5.5vw, 24px);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      word-break: break-all;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .ticket-desk-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      padding-top: 2px;
+    }
+
+    /* 2x2 Thumb Zone */
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .answer-btn {
+      min-height: 70px;
+      padding: 10px 8px;
+      flex-direction: column;
+      gap: 3px;
+      font-size: clamp(18px, 5vw, 22px);
+      font-weight: 900;
+      border-radius: 15px;
+      position: relative;
+    }
+
+    .answer-btn.domain-opt {
+      font-size: 14px;
+      line-height: 1.15;
+    }
+
+    .answer-flag {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .day-pill {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .answer-btn.correct {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+      border-bottom-color: var(--emerald-lip);
+    }
+
+    .answer-btn.correct .day-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .answer-btn.wrong {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+      border-bottom-color: var(--coral-lip);
+      animation: shake 0.28s ease;
+    }
+
+    .answer-btn.wrong .day-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .ticket-flash-ok {
+      border-color: var(--emerald) !important;
+      box-shadow: 0 0 0 2px var(--emerald-soft), var(--shadow-lg) !important;
+    }
+
+    .ticket-flash-bad {
+      border-color: var(--coral) !important;
+      box-shadow: 0 0 0 2px var(--coral-soft), var(--shadow-lg) !important;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 18, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: calc(100dvh - 28px);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .summary-box {
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .summary-val {
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .summary-val.gold { color: var(--accent); }
+    .summary-val.ok { color: var(--emerald); }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-actions .full {
+      grid-column: 1 / -1;
+      height: 50px;
+      font-size: 16px;
+    }
+
+    .modal-actions .half {
+      height: 44px;
+      font-size: 13px;
+    }
+
+    /* Fleet List */
+    .fleet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fleet-row {
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fleet-row.equipped {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .fleet-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fleet-ico {
+      font-size: 24px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fleet-name {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .fleet-bonus {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .fleet-btn {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 12px;
+      border-radius: 10px;
+      min-width: 88px;
+    }
+
+    /* Settings List */
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-row {
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .setting-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .toggle-btn {
+      height: 34px;
+      min-width: 84px;
+      padding: 0 12px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: var(--emerald);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== 1. HOME SCREEN ==================== -->
+    <section id="screenHome" class="screen active" aria-label="Home">
+      <div class="home-header">
+        <div class="brand-pill">⚡ GLOBAL DESK</div>
+        <button id="btnOpenSettings" class="btn-3d btn-icon" aria-label="Settings">⚙️</button>
+      </div>
+
+      <div class="surface-3d hero-card">
+        <h1 class="hero-title">TIME ZONE<br><span>COURIER™</span></h1>
+        <div class="vehicle-desk-badge">
+          <div class="vehicle-left">
+            <div id="homeVehicleIcon" class="vehicle-emoji">🛵</div>
+            <div>
+              <div class="vehicle-label">ACTIVE FLEET</div>
+              <div id="homeVehicleName" class="vehicle-name">Scooter</div>
+            </div>
+          </div>
+          <div id="homeVehicleMult" class="vehicle-mult">1.0× PAY</div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="surface-3d stat-tile">
+          <div class="stat-label">CASH</div>
+          <div id="statCash" class="stat-value gold">$0</div>
+        </div>
+        <div class="surface-3d stat-tile">
+          <div class="stat-label">BEST STREAK</div>
+          <div id="statStreak" class="stat-value">0</div>
+        </div>
+        <div class="surface-3d stat-tile">
+          <div class="stat-label">SHIFT</div>
+          <div id="statShift" class="stat-value">1</div>
+        </div>
+      </div>
+
+      <div class="surface-3d desk-board">
+        <div class="desk-board-head">
+          <span class="live-dot-wrap"><span class="live-dot"></span>LIVE DESK</span>
+          <span class="badge badge-muted">STANDARD TIME</span>
+        </div>
+        <div class="utc-main-clock">
+          <span class="utc-main-label">UTC±0</span>
+          <span id="liveUtcClock" class="utc-main-val">00:00:00</span>
+        </div>
+        <div class="hub-clock-grid">
+          <div class="hub-tile">
+            <span class="hub-city">🇵🇰 ISB +5</span>
+            <span id="hubIsb" class="hub-time">00:00</span>
+          </div>
+          <div class="hub-tile">
+            <span class="hub-city">🇬🇧 LON ±0</span>
+            <span id="hubLon" class="hub-time">00:00</span>
+          </div>
+          <div class="hub-tile">
+            <span class="hub-city">🇯🇵 TYO +9</span>
+            <span id="hubTyo" class="hub-time">00:00</span>
+          </div>
+        </div>
+        <div class="tier-pills">
+          <div id="pillTier1" class="tier-pill active">TIME JUMP</div>
+          <div id="pillTier2" class="tier-pill">DIAL • TLD</div>
+          <div id="pillTier3" class="tier-pill">FLIGHT +H</div>
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <button id="btnStartShift" class="btn-3d btn-primary btn-start">START SHIFT 1</button>
+        <div class="home-secondary-row">
+          <button id="btnDailyRush" class="btn-3d btn-secondary-tall">
+            <span>⚡ DAILY RUSH</span>
+            <span id="dailyStatusTag" class="btn-subtag">10 ORDERS</span>
+          </button>
+          <button id="btnOpenFleetHome" class="btn-3d btn-secondary-tall">
+            <span>🚀 FLEET</span>
+            <span id="fleetCountTag" class="btn-subtag">1 / 5</span>
+            <span id="fleetNotifyDot" class="notify-dot" style="display:none;"></span>
+          </button>
+        </div>
+        <div class="signature-footer">© 2026 Usman™</div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PLAY SCREEN ==================== -->
+    <section id="screenPlay" class="screen" aria-label="Dispatch Desk">
+      <div class="play-topbar">
+        <button id="btnBackHome" class="btn-3d btn-icon" aria-label="Back">←</button>
+        <div class="top-pill grow">
+          <span id="playModeLabel">SHIFT 1</span>
+          <span id="playProgress">1/10</span>
+        </div>
+        <div class="top-pill">
+          <span id="playCash" class="cash-text">$0</span>
+        </div>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="timer-track">
+          <div id="timerFill" class="timer-fill"></div>
+        </div>
+        <div id="timerText" class="timer-num">75s</div>
+      </div>
+
+      <div id="dispatchTicket" class="surface-3d dispatch-ticket">
+        <div class="ticket-top">
+          <div class="ticket-badges">
+            <span id="ticketTypeBadge" class="badge badge-accent">TIME JUMP</span>
+            <span id="ticketRuleBadge" class="badge badge-muted">STANDARD TIME</span>
+          </div>
+          <span id="ticketStreakBadge" class="badge badge-streak">🔥 0</span>
+        </div>
+
+        <div id="ticketBody" class="ticket-body"></div>
+
+        <div class="ticket-desk-strip">
+          <span id="deskVehicleMini">🛵 SCOOTER</span>
+          <span id="deskRewardMini">+$25 / ORDER</span>
+        </div>
+      </div>
+
+      <div id="answerGrid" class="answer-grid"></div>
+    </section>
+  </div>
+
+  <!-- ==================== 3. SHIFT SUMMARY MODAL ==================== -->
+  <div id="modalSummary" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Shift Summary">
+    <div class="surface-3d modal-card">
+      <div class="modal-head">
+        <h2 id="summaryTitle" class="modal-title">SHIFT COMPLETE</h2>
+        <span id="summaryBadge" class="badge badge-accent">SHIFT 1</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-box">
+          <div class="stat-label">EARNED</div>
+          <div id="sumCash" class="summary-val gold">+$0</div>
+        </div>
+        <div class="summary-box">
+          <div class="stat-label">ACCURACY</div>
+          <div id="sumAcc" class="summary-val ok">0/10</div>
+        </div>
+        <div class="summary-box">
+          <div class="stat-label">STREAK</div>
+          <div id="sumStreak" class="summary-val">0</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btnSummaryNext" class="btn-3d btn-primary full">NEXT SHIFT</button>
+        <button id="btnSummaryFleet" class="btn-3d half">🚀 FLEET</button>
+        <button id="btnSummaryShare" class="btn-3d half">📤 SHARE</button>
+        <button id="btnSummaryHome" class="btn-3d full" style="height:42px;font-size:13px;">DESK HOME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLEET MODAL ==================== -->
+  <div id="modalFleet" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Fleet Upgrades">
+    <div class="surface-3d modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">FLEET GARAGE</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="fleetCashPill" class="badge badge-accent">$0</span>
+          <button id="btnCloseFleet" class="btn-3d btn-icon" style="width:34px;height:34px;font-size:15px;" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="fleetList" class="fleet-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. SETTINGS MODAL ==================== -->
+  <div id="modalSettings" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="surface-3d modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">SETTINGS</h2>
+        <button id="btnCloseSettings" class="btn-3d btn-icon" style="width:34px;height:34px;font-size:15px;" aria-label="Close">✕</button>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <span class="setting-name">THEME</span>
+          <button id="togTheme" class="btn-3d toggle-btn">DARK</button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-name">CLOCK</span>
+          <button id="togClock" class="btn-3d toggle-btn">24H</button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-name">SOUND</span>
+          <button id="togSound" class="btn-3d toggle-btn">ON</button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-name">HAPTICS</span>
+          <button id="togHaptics" class="btn-3d toggle-btn">ON</button>
+        </div>
+      </div>
+      <div class="signature-footer">© 2026 Usman™</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">COPIED ✓</div>
+
+  <script>
+    /* =========================================================================
+       BUILT-IN COUNTRY DATASET (64 VERIFIED COUNTRIES)
+       PASTE YOUR FULL 206-COUNTRY JSON ARRAY BELOW TO EXPAND INSTANTLY.
+       Schema: { name: String, city: String, flag: String, utc: Number, dial: String, tld: String }
+       All UTC offsets represent Standard Time for the named capital city.
+       ========================================================================= */
+    const COUNTRIES = [
+      // Asia
+      { name: "Pakistan", city: "Islamabad", flag: "🇵🇰", utc: 5, dial: "+92", tld: ".pk" },
+      { name: "India", city: "New Delhi", flag: "🇮🇳", utc: 5.5, dial: "+91", tld: ".in" },
+      { name: "Afghanistan", city: "Kabul", flag: "🇦🇫", utc: 4.5, dial: "+93", tld: ".af" },
+      { name: "Iran", city: "Tehran", flag: "🇮🇷", utc: 3.5, dial: "+98", tld: ".ir" },
+      { name: "Sri Lanka", city: "Colombo", flag: "🇱🇰", utc: 5.5, dial: "+94", tld: ".lk" },
+      { name: "Myanmar", city: "Naypyidaw", flag: "🇲🇲", utc: 6.5, dial: "+95", tld: ".mm" },
+      { name: "Japan", city: "Tokyo", flag: "🇯🇵", utc: 9, dial: "+81", tld: ".jp" },
+      { name: "South Korea", city: "Seoul", flag: "🇰🇷", utc: 9, dial: "+82", tld: ".kr" },
+      { name: "China", city: "Beijing", flag: "🇨🇳", utc: 8, dial: "+86", tld: ".cn" },
+      { name: "Singapore", city: "Singapore", flag: "🇸🇬", utc: 8, dial: "+65", tld: ".sg" },
+      { name: "Malaysia", city: "Kuala Lumpur", flag: "🇲🇾", utc: 8, dial: "+60", tld: ".my" },
+      { name: "Thailand", city: "Bangkok", flag: "🇹🇭", utc: 7, dial: "+66", tld: ".th" },
+      { name: "Vietnam", city: "Hanoi", flag: "🇻🇳", utc: 7, dial: "+84", tld: ".vn" },
+      { name: "Indonesia", city: "Jakarta", flag: "🇮🇩", utc: 7, dial: "+62", tld: ".id" },
+      { name: "Philippines", city: "Manila", flag: "🇵🇭", utc: 8, dial: "+63", tld: ".ph" },
+      { name: "Saudi Arabia", city: "Riyadh", flag: "🇸🇦", utc: 3, dial: "+966", tld: ".sa" },
+      { name: "UAE", city: "Abu Dhabi", flag: "🇦🇪", utc: 4, dial: "+971", tld: ".ae" },
+      { name: "Qatar", city: "Doha", flag: "🇶🇦", utc: 3, dial: "+974", tld: ".qa" },
+      { name: "Turkey", city: "Ankara", flag: "🇹🇷", utc: 3, dial: "+90", tld: ".tr" },
+      { name: "Bangladesh", city: "Dhaka", flag: "🇧🇩", utc: 6, dial: "+880", tld: ".bd" },
+
+      // Europe
+      { name: "United Kingdom", city: "London", flag: "🇬🇧", utc: 0, dial: "+44", tld: ".uk" },
+      { name: "Ireland", city: "Dublin", flag: "🇮🇪", utc: 0, dial: "+353", tld: ".ie" },
+      { name: "Portugal", city: "Lisbon", flag: "🇵🇹", utc: 0, dial: "+351", tld: ".pt" },
+      { name: "Iceland", city: "Reykjavik", flag: "🇮🇸", utc: 0, dial: "+354", tld: ".is" },
+      { name: "France", city: "Paris", flag: "🇫🇷", utc: 1, dial: "+33", tld: ".fr" },
+      { name: "Germany", city: "Berlin", flag: "🇩🇪", utc: 1, dial: "+49", tld: ".de" },
+      { name: "Italy", city: "Rome", flag: "🇮🇹", utc: 1, dial: "+39", tld: ".it" },
+      { name: "Spain", city: "Madrid", flag: "🇪🇸", utc: 1, dial: "+34", tld: ".es" },
+      { name: "Netherlands", city: "Amsterdam", flag: "🇳🇱", utc: 1, dial: "+31", tld: ".nl" },
+      { name: "Switzerland", city: "Bern", flag: "🇨🇭", utc: 1, dial: "+41", tld: ".ch" },
+      { name: "Sweden", city: "Stockholm", flag: "🇸🇪", utc: 1, dial: "+46", tld: ".se" },
+      { name: "Norway", city: "Oslo", flag: "🇳🇴", utc: 1, dial: "+47", tld: ".no" },
+      { name: "Poland", city: "Warsaw", flag: "🇵🇱", utc: 1, dial: "+48", tld: ".pl" },
+      { name: "Greece", city: "Athens", flag: "🇬🇷", utc: 2, dial: "+30", tld: ".gr" },
+      { name: "Finland", city: "Helsinki", flag: "🇫🇮", utc: 2, dial: "+358", tld: ".fi" },
+      { name: "Ukraine", city: "Kyiv", flag: "🇺🇦", utc: 2, dial: "+380", tld: ".ua" },
+
+      // Africa
+      { name: "Egypt", city: "Cairo", flag: "🇪🇬", utc: 2, dial: "+20", tld: ".eg" },
+      { name: "South Africa", city: "Pretoria", flag: "🇿🇦", utc: 2, dial: "+27", tld: ".za" },
+      { name: "Kenya", city: "Nairobi", flag: "🇰🇪", utc: 3, dial: "+254", tld: ".ke" },
+      { name: "Ethiopia", city: "Addis Ababa", flag: "🇪🇹", utc: 3, dial: "+251", tld: ".et" },
+      { name: "Tanzania", city: "Dodoma", flag: "🇹🇿", utc: 3, dial: "+255", tld: ".tz" },
+      { name: "Nigeria", city: "Abuja", flag: "🇳🇬", utc: 1, dial: "+234", tld: ".ng" },
+      { name: "Morocco", city: "Rabat", flag: "🇲🇦", utc: 1, dial: "+212", tld: ".ma" },
+      { name: "Algeria", city: "Algiers", flag: "🇩🇿", utc: 1, dial: "+213", tld: ".dz" },
+      { name: "Tunisia", city: "Tunis", flag: "🇹🇳", utc: 1, dial: "+216", tld: ".tn" },
+      { name: "Ghana", city: "Accra", flag: "🇬🇭", utc: 0, dial: "+233", tld: ".gh" },
+      { name: "Senegal", city: "Dakar", flag: "🇸🇳", utc: 0, dial: "+221", tld: ".sn" },
+
+      // North America
+      { name: "United States", city: "Washington, D.C.", flag: "🇺🇸", utc: -5, dial: "+1", tld: ".us" },
+      { name: "Canada", city: "Ottawa", flag: "🇨🇦", utc: -5, dial: "+1", tld: ".ca" },
+      { name: "Mexico", city: "Mexico City", flag: "🇲🇽", utc: -6, dial: "+52", tld: ".mx" },
+      { name: "Jamaica", city: "Kingston", flag: "🇯🇲", utc: -5, dial: "+1-876", tld: ".jm" },
+      { name: "Panama", city: "Panama City", flag: "🇵🇦", utc: -5, dial: "+507", tld: ".pa" },
+      { name: "Costa Rica", city: "San José", flag: "🇨🇷", utc: -6, dial: "+506", tld: ".cr" },
+      { name: "Cuba", city: "Havana", flag: "🇨🇺", utc: -5, dial: "+53", tld: ".cu" },
+
+      // South America
+      { name: "Brazil", city: "Brasília", flag: "🇧🇷", utc: -3, dial: "+55", tld: ".br" },
+      { name: "Argentina", city: "Buenos Aires", flag: "🇦🇷", utc: -3, dial: "+54", tld: ".ar" },
+      { name: "Uruguay", city: "Montevideo", flag: "🇺🇾", utc: -3, dial: "+598", tld: ".uy" },
+      { name: "Chile", city: "Santiago", flag: "🇨🇱", utc: -4, dial: "+56", tld: ".cl" },
+      { name: "Colombia", city: "Bogotá", flag: "🇨🇴", utc: -5, dial: "+57", tld: ".co" },
+      { name: "Peru", city: "Lima", flag: "🇵🇪", utc: -5, dial: "+51", tld: ".pe" },
+
+      // Oceania
+      { name: "Australia", city: "Canberra", flag: "🇦🇺", utc: 10, dial: "+61", tld: ".au" },
+      { name: "New Zealand", city: "Wellington", flag: "🇳🇿", utc: 12, dial: "+64", tld: ".nz" },
+      { name: "Fiji", city: "Suva", flag: "🇫🇯", utc: 12, dial: "+679", tld: ".fj" },
+      { name: "Papua New Guinea", city: "Port Moresby", flag: "🇵🇬", utc: 10, dial: "+675", tld: ".pg" }
+    ];
+
+    const FLEET = [
+      { id: 0, icon: "🛵", name: "Scooter", cost: 0, mult: 1.0 },
+      { id: 1, icon: "🚐", name: "Express Van", cost: 250, mult: 1.25 },
+      { id: 2, icon: "✈️", name: "Cargo Jet", cost: 750, mult: 1.5 },
+      { id: 3, icon: "🚀", name: "Supersonic", cost: 1800, mult: 2.0 },
+      { id: 4, icon: "🛰️", name: "Orbital Pod", cost: 4000, mult: 3.0 }
+    ];
+
+    const PARCEL_PREFIXES = [
+      "order@hub", "express@box", "cargo@desk", "parcel@port",
+      "dispatch@air", "rush@mail", "track@drop", "ship@gate"
+    ];
+
+    const STORAGE_KEY = "tz_courier_usman_v1";
+    const ORDERS_PER_SHIFT = 10;
+    const SHIFT_SECONDS = 75;
+
+    /* ==================== STATE & STORAGE ==================== */
+    const defaultState = {
+      cash: 0,
+      shiftLevel: 1,
+      unlockedFleet: [0],
+      equippedFleet: 0,
+      bestStreak: 0,
+      dailyCompletedDate: "",
+      dailyBestScore: 0,
+      settings: {
+        theme: "dark",
+        clock24: true,
+        sound: true,
+        haptics: true
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultState)),
+          ...parsed,
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+          unlockedFleet: Array.isArray(parsed.unlockedFleet) && parsed.unlockedFleet.length
+            ? parsed.unlockedFleet
+            : [0]
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions safely
+      }
+    }
+
+    /* ==================== WEB AUDIO & HAPTICS ==================== */
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!state.settings.sound) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq, duration, type, volume, startDelay = 0, endFreq = null) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + startDelay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq !== null) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const sfx = {
+      tap() {
+        playTone(520, 0.045, "triangle", 0.08, 0, 320);
+      },
+      tick() {
+        playTone(980, 0.035, "square", 0.04, 0, 720);
+      },
+      stamp() {
+        // Tactile stamp thud + crisp positive confirmation
+        playTone(150, 0.07, "sine", 0.16, 0, 70);
+        playTone(587.33, 0.09, "triangle", 0.12, 0.03);
+        playTone(880, 0.14, "triangle", 0.12, 0.1);
+      },
+      coin() {
+        playTone(987.77, 0.08, "sine", 0.12, 0);
+        playTone(1318.51, 0.2, "sine", 0.14, 0.07);
+      },
+      error() {
+        playTone(170, 0.16, "sawtooth", 0.11, 0, 115);
+        playTone(135, 0.18, "sawtooth", 0.09, 0.09, 95);
+      }
+    };
+
+    function vibrate(pattern) {
+      if (!state.settings.haptics) return;
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    /* ==================== SEEDED RNG (DAILY RUSH) ==================== */
+    function getLocalDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function createSeededRng(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function () {
+        h += 0x6D2B79F5;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    /* ==================== BULLETPROOF TIME MATH ==================== */
+    function wrapMinutes(totalMins) {
+      return ((totalMins % 1440) + 1440) % 1440;
+    }
+
+    function getDayDelta(rawTotalMins) {
+      return Math.floor(rawTotalMins / 1440);
+    }
+
+    function formatTime(wrappedMins, use24h) {
+      const safe = wrapMinutes(wrappedMins);
+      const h24 = Math.floor(safe / 60);
+      const m = safe % 60;
+      const mm = String(m).padStart(2, "0");
+      if (use24h) {
+        return `${String(h24).padStart(2, "0")}:${mm}`;
+      }
+      const period = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${mm} ${period}`;
+    }
+
+    function formatUtc(utc) {
+      if (utc === 0) return "UTC±0";
+      const sign = utc > 0 ? "+" : "-";
+      const abs = Math.abs(utc);
+      const whole = Math.floor(abs);
+      const mins = Math.round((abs - whole) * 60);
+      if (mins === 0) return `UTC${sign}${whole}`;
+      return `UTC${sign}${whole}:${String(mins).padStart(2, "0")}`;
+    }
+
+    function formatDayPill(delta) {
+      if (delta > 0) return `+${delta}D`;
+      if (delta < 0) return `${delta}D`;
+      return "";
+    }
+
+    /* ==================== ORDER GENERATOR ==================== */
+    function pickRandom(arr, rng) {
+      return arr[Math.floor(rng() * arr.length)];
+    }
+
+    function shuffle(arr, rng) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateOrders(mode, shiftNum, rng) {
+      const wholeHourCountries = COUNTRIES.filter((c) => Number.isInteger(c.utc));
+      const halfHourCountries = COUNTRIES.filter((c) => !Number.isInteger(c.utc));
+      const orders = [];
+
+      for (let i = 0; i < ORDERS_PER_SHIFT; i++) {
+        let orderType = "time";
+        let allowHalf = false;
+        let isFlight = false;
+
+        if (mode === "daily") {
+          allowHalf = true;
+          const r = rng();
+          if (r < 0.45) orderType = "time";
+          else if (r < 0.65) { orderType = "time"; isFlight = true; }
+          else if (r < 0.83) orderType = "dial";
+          else orderType = "domain";
+        } else if (shiftNum <= 2) {
+          orderType = "time";
+          allowHalf = false;
+        } else if (shiftNum <= 5) {
+          allowHalf = true;
+          const r = rng();
+          if (r < 0.52) orderType = "time";
+          else if (r < 0.76) orderType = "dial";
+          else orderType = "domain";
+        } else {
+          allowHalf = true;
+          const r = rng();
+          if (r < 0.34) orderType = "time";
+          else if (r < 0.62) { orderType = "time"; isFlight = true; }
+          else if (r < 0.81) orderType = "dial";
+          else orderType = "domain";
+        }
+
+        if (orderType === "time") {
+          orders.push(buildTimeOrder(allowHalf, isFlight, wholeHourCountries, halfHourCountries, rng));
+        } else if (orderType === "dial") {
+          orders.push(buildDialOrder(rng));
+        } else {
+          orders.push(buildDomainOrder(rng));
+        }
+      }
+      return orders;
+    }
+
+    function buildTimeOrder(allowHalf, isFlight, wholePool, halfPool, rng) {
+      const pool = allowHalf ? COUNTRIES : wholePool;
+      let origin = pickRandom(pool, rng);
+      let target = pickRandom(pool, rng);
+
+      // Encourage half-hour zones occasionally when unlocked
+      if (allowHalf && halfPool.length > 0 && rng() < 0.38) {
+        if (rng() < 0.5) target = pickRandom(halfPool, rng);
+        else origin = pickRandom(halfPool, rng);
+      }
+
+      let guard = 0;
+      while ((target.name === origin.name || target.utc === origin.utc) && guard < 40) {
+        target = pickRandom(pool, rng);
+        guard++;
+      }
+
+      const startHour = Math.floor(rng() * 24);
+      const startMin = allowHalf && rng() < 0.25 ? 30 : 0;
+      const originMins = startHour * 60 + startMin;
+
+      const flightHours = isFlight ? (2 + Math.floor(rng() * 9)) : 0; // 2h to 10h
+      const offsetDiffMins = Math.round((target.utc - origin.utc) * 60);
+      const rawAnswerMins = originMins + flightHours * 60 + offsetDiffMins;
+      const ansWrapped = wrapMinutes(rawAnswerMins);
+      const ansDelta = getDayDelta(rawAnswerMins);
+
+      const usedKeys = new Set([`${ansWrapped}|${ansDelta}`]);
+      const options = [{
+        wrappedMins: ansWrapped,
+        dayDelta: ansDelta,
+        isCorrect: true
+      }];
+
+      // Plausible distractors: reversed offset, +/-1h, +/-2h, +/-30m, +/-3h
+      const reversedRaw = originMins + flightHours * 60 - offsetDiffMins;
+      const candidateRawMins = [
+        reversedRaw,
+        rawAnswerMins + 60,
+        rawAnswerMins - 60,
+        rawAnswerMins + 120,
+        rawAnswerMins - 120,
+        rawAnswerMins + 30,
+        rawAnswerMins - 30,
+        rawAnswerMins + 180,
+        rawAnswerMins - 180,
+        rawAnswerMins + 240,
+        rawAnswerMins - 240
+      ];
+
+      // Prioritize half-hour distractors when offset difference has 30m
+      const hasHalf = Math.abs(offsetDiffMins) % 60 === 30;
+      const orderedCandidates = hasHalf
+        ? [rawAnswerMins + 30, rawAnswerMins - 30, reversedRaw, rawAnswerMins + 60, rawAnswerMins - 60, rawAnswerMins + 90, rawAnswerMins - 90, rawAnswerMins + 120]
+        : shuffle(candidateRawMins, rng);
+
+      for (const raw of orderedCandidates) {
+        if (options.length >= 4) break;
+        const w = wrapMinutes(raw);
+        const d = getDayDelta(raw);
+        const key = `${w}|${d}`;
+        if (!usedKeys.has(key)) {
+          usedKeys.add(key);
+          options.push({ wrappedMins: w, dayDelta: d, isCorrect: false });
+        }
+      }
+
+      // Fallback guarantee
+      let step = 60;
+      while (options.length < 4) {
+        const raw = rawAnswerMins + step;
+        const w = wrapMinutes(raw);
+        const d = getDayDelta(raw);
+        const key = `${w}|${d}`;
+        if (!usedKeys.has(key)) {
+          usedKeys.add(key);
+          options.push({ wrappedMins: w, dayDelta: d, isCorrect: false });
+        }
+        step += 60;
+      }
+
+      return {
+        type: isFlight ? "flight" : "time",
+        origin,
+        target,
+        originMins,
+        flightHours,
+        options: shuffle(options, rng)
+      };
+    }
+
+    function buildDialOrder(rng) {
+      const target = pickRandom(COUNTRIES, rng);
+      const usedDials = new Set([target.dial]);
+      const options = [{ label: target.dial, isCorrect: true }];
+
+      const shuffled = shuffle(COUNTRIES, rng);
+      for (const c of shuffled) {
+        if (options.length >= 4) break;
+        if (!usedDials.has(c.dial)) {
+          usedDials.add(c.dial);
+          options.push({ label: c.dial, isCorrect: false });
+        }
+      }
+
+      return {
+        type: "dial",
+        country: target,
+        options: shuffle(options, rng)
+      };
+    }
+
+    function buildDomainOrder(rng) {
+      const target = pickRandom(COUNTRIES, rng);
+      const usedNames = new Set([target.name]);
+      const options = [{ flag: target.flag, name: target.name, isCorrect: true }];
+
+      const shuffled = shuffle(COUNTRIES, rng);
+      for (const c of shuffled) {
+        if (options.length >= 4) break;
+        if (!usedNames.has(c.name)) {
+          usedNames.add(c.name);
+          options.push({ flag: c.flag, name: c.name, isCorrect: false });
+        }
+      }
+
+      const prefix = pickRandom(PARCEL_PREFIXES, rng);
+      return {
+        type: "domain",
+        country: target,
+        emailTag: `${prefix}${target.tld}`,
+        options: shuffle(options, rng)
+      };
+    }
+
+    /* ==================== ACTIVE SESSION ==================== */
+    let session = null;
+    let timerInterval = null;
+    let advanceTimeout = null;
+    let toastTimeout = null;
+    let lastTickSec = -1;
+
+    /* ==================== DOM REFERENCES ==================== */
+    const el = {
+      screenHome: document.getElementById("screenHome"),
+      screenPlay: document.getElementById("screenPlay"),
+      homeVehicleIcon: document.getElementById("homeVehicleIcon"),
+      homeVehicleName: document.getElementById("homeVehicleName"),
+      homeVehicleMult: document.getElementById("homeVehicleMult"),
+      statCash: document.getElementById("statCash"),
+      statStreak: document.getElementById("statStreak"),
+      statShift: document.getElementById("statShift"),
+      btnStartShift: document.getElementById("btnStartShift"),
+      btnDailyRush: document.getElementById("btnDailyRush"),
+      dailyStatusTag: document.getElementById("dailyStatusTag"),
+      fleetCountTag: document.getElementById("fleetCountTag"),
+      fleetNotifyDot: document.getElementById("fleetNotifyDot"),
+      btnOpenFleetHome: document.getElementById("btnOpenFleetHome"),
+      btnOpenSettings: document.getElementById("btnOpenSettings"),
+      liveUtcClock: document.getElementById("liveUtcClock"),
+      hubIsb: document.getElementById("hubIsb"),
+      hubLon: document.getElementById("hubLon"),
+      hubTyo: document.getElementById("hubTyo"),
+      pillTier1: document.getElementById("pillTier1"),
+      pillTier2: document.getElementById("pillTier2"),
+      pillTier3: document.getElementById("pillTier3"),
+
+      btnBackHome: document.getElementById("btnBackHome"),
+      playModeLabel: document.getElementById("playModeLabel"),
+      playProgress: document.getElementById("playProgress"),
+      playCash: document.getElementById("playCash"),
+      timerFill: document.getElementById("timerFill"),
+      timerText: document.getElementById("timerText"),
+      dispatchTicket: document.getElementById("dispatchTicket"),
+      ticketTypeBadge: document.getElementById("ticketTypeBadge"),
+      ticketRuleBadge: document.getElementById("ticketRuleBadge"),
+      ticketStreakBadge: document.getElementById("ticketStreakBadge"),
+      ticketBody: document.getElementById("ticketBody"),
+      deskVehicleMini: document.getElementById("deskVehicleMini"),
+      deskRewardMini: document.getElementById("deskRewardMini"),
+      answerGrid: document.getElementById("answerGrid"),
+
+      modalSummary: document.getElementById("modalSummary"),
+      summaryTitle: document.getElementById("summaryTitle"),
+      summaryBadge: document.getElementById("summaryBadge"),
+      sumCash: document.getElementById("sumCash"),
+      sumAcc: document.getElementById("sumAcc"),
+      sumStreak: document.getElementById("sumStreak"),
+      btnSummaryNext: document.getElementById("btnSummaryNext"),
+      btnSummaryFleet: document.getElementById("btnSummaryFleet"),
+      btnSummaryShare: document.getElementById("btnSummaryShare"),
+      btnSummaryHome: document.getElementById("btnSummaryHome"),
+
+      modalFleet: document.getElementById("modalFleet"),
+      fleetCashPill: document.getElementById("fleetCashPill"),
+      fleetList: document.getElementById("fleetList"),
+      btnCloseFleet: document.getElementById("btnCloseFleet"),
+
+      modalSettings: document.getElementById("modalSettings"),
+      btnCloseSettings: document.getElementById("btnCloseSettings"),
+      togTheme: document.getElementById("togTheme"),
+      togClock: document.getElementById("togClock"),
+      togSound: document.getElementById("togSound"),
+      togHaptics: document.getElementById("togHaptics"),
+
+      toast: document.getElementById("toast")
+    };
+
+    /* ==================== UI RENDERING ==================== */
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.settings.theme);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute("content", state.settings.theme === "dark" ? "#0B1120" : "#F1F5F9");
+      }
+    }
+
+    function getEquippedVehicle() {
+      return FLEET[state.equippedFleet] || FLEET[0];
+    }
+
+    function hasAffordableUpgrade() {
+      return FLEET.some((v) => !state.unlockedFleet.includes(v.id) && state.cash >= v.cost);
+    }
+
+    function renderHome() {
+      const veh = getEquippedVehicle();
+      el.homeVehicleIcon.textContent = veh.icon;
+      el.homeVehicleName.textContent = veh.name;
+      el.homeVehicleMult.textContent = `${veh.mult.toFixed(2).replace(/\.00$/, ".0")}× PAY`;
+
+      el.statCash.textContent = `$${state.cash.toLocaleString()}`;
+      el.statStreak.textContent = state.bestStreak;
+      el.statShift.textContent = state.shiftLevel;
+      el.btnStartShift.textContent = `START SHIFT ${state.shiftLevel}`;
+
+      const today = getLocalDateKey();
+      if (state.dailyCompletedDate === today) {
+        el.dailyStatusTag.textContent = `DONE ${state.dailyBestScore}/10 ✓`;
+        el.dailyStatusTag.classList.add("done");
+      } else {
+        el.dailyStatusTag.textContent = "10 ORDERS";
+        el.dailyStatusTag.classList.remove("done");
+      }
+
+      el.fleetCountTag.textContent = `${state.unlockedFleet.length} / ${FLEET.length}`;
+      el.fleetNotifyDot.style.display = hasAffordableUpgrade() ? "block" : "none";
+      el.pillTier1.classList.add("active");
+      el.pillTier2.classList.toggle("active", state.shiftLevel >= 3);
+      el.pillTier3.classList.toggle("active", state.shiftLevel >= 6);
+      updateLiveDeskClocks();
+    }
+
+    function renderSettings() {
+      el.togTheme.textContent = state.settings.theme === "dark" ? "DARK" : "LIGHT";
+      el.togClock.textContent = state.settings.clock24 ? "24H" : "12H";
+      el.togSound.textContent = state.settings.sound ? "ON" : "OFF";
+      el.togHaptics.textContent = state.settings.haptics ? "ON" : "OFF";
+
+      el.togSound.classList.toggle("btn-emerald", state.settings.sound);
+      el.togHaptics.classList.toggle("btn-emerald", state.settings.haptics);
+      el.togClock.classList.toggle("btn-primary", true);
+      el.togTheme.classList.toggle("btn-primary", state.settings.theme === "light");
+    }
+
+    function renderFleet() {
+      el.fleetCashPill.textContent = `$${state.cash.toLocaleString()}`;
+      el.fleetList.innerHTML = "";
+
+      FLEET.forEach((v) => {
+        const unlocked = state.unlockedFleet.includes(v.id);
+        const equipped = state.equippedFleet === v.id;
+        const canBuy = !unlocked && state.cash >= v.cost;
+
+        const row = document.createElement("div");
+        row.className = `fleet-row${equipped ? " equipped" : ""}`;
+
+        const info = document.createElement("div");
+        info.className = "fleet-info";
+        info.innerHTML = `
+          <div class="fleet-ico">${v.icon}</div>
+          <div>
+            <div class="fleet-name">${v.name}</div>
+            <div class="fleet-bonus">${v.mult}× DISPATCH PAY</div>
+          </div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.className = "btn-3d fleet-btn";
+
+        if (equipped) {
+          btn.textContent = "ACTIVE";
+          btn.classList.add("btn-emerald");
+          btn.disabled = true;
+        } else if (unlocked) {
+          btn.textContent = "EQUIP";
+          btn.addEventListener("click", () => {
+            sfx.tap();
+            vibrate(12);
+            state.equippedFleet = v.id;
+            saveState();
+            renderFleet();
+            renderHome();
+          });
+        } else {
+          btn.textContent = `$${v.cost.toLocaleString()}`;
+          if (canBuy) btn.classList.add("btn-primary");
+          btn.disabled = !canBuy;
+          btn.addEventListener("click", () => {
+            if (state.cash < v.cost) return;
+            state.cash -= v.cost;
+            state.unlockedFleet.push(v.id);
+            state.equippedFleet = v.id;
+            saveState();
+            sfx.coin();
+            vibrate([15, 30, 20]);
+            showToast(`${v.icon} ${v.name.toUpperCase()} UNLOCKED`);
+            renderFleet();
+            renderHome();
+          });
+        }
+
+        row.appendChild(info);
+        row.appendChild(btn);
+        el.fleetList.appendChild(row);
+      });
+    }
+
+    function showScreen(name) {
+      el.screenHome.classList.toggle("active", name === "home");
+      el.screenPlay.classList.toggle("active", name === "play");
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.toast.classList.remove("show"), 1800);
+    }
+
+    /* ==================== GAME LOOP ==================== */
+    function stopTimers() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if (advanceTimeout) {
+        clearTimeout(advanceTimeout);
+        advanceTimeout = null;
+      }
+    }
+
+    function startSession(mode) {
+      stopTimers();
+      ensureAudio();
+      sfx.tap();
+      vibrate(15);
+
+      const shiftNum = state.shiftLevel;
+      const rng = mode === "daily"
+        ? createSeededRng("TZC_USMAN_" + getLocalDateKey())
+        : Math.random;
+
+      const orders = generateOrders(mode, shiftNum, rng);
+      const veh = getEquippedVehicle();
+      const basePay = mode === "daily" ? 30 : (20 + Math.min(shiftNum, 10) * 5);
+
+      session = {
+        mode,
+        shiftNum,
+        orders,
+        index: 0,
+        correct: 0,
+        streak: 0,
+        maxStreak: 0,
+        earnedCash: 0,
+        perOrderPay: Math.round(basePay * veh.mult),
+        timeLeftMs: SHIFT_SECONDS * 1000,
+        totalTimeMs: SHIFT_SECONDS * 1000,
+        locked: false,
+        lastTickAt: performance.now()
+      };
+
+      lastTickSec = SHIFT_SECONDS;
+      el.playModeLabel.textContent = mode === "daily" ? "DAILY RUSH" : `SHIFT ${shiftNum}`;
+      el.playCash.textContent = `$${state.cash.toLocaleString()}`;
+      el.deskVehicleMini.textContent = `${veh.icon} ${veh.name.toUpperCase()}`;
+      el.deskRewardMini.textContent = `+$${session.perOrderPay} / ORDER`;
+
+      showScreen("play");
+      renderCurrentOrder();
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (!session) return;
+        const now = performance.now();
+        const dt = now - session.lastTickAt;
+        session.lastTickAt = now;
+        if (!session.locked) {
+          session.timeLeftMs = Math.max(0, session.timeLeftMs - dt);
+        }
+        updateTimerUI();
+        if (session.timeLeftMs <= 0) {
+          finishSession(true);
+        }
+      }, 80);
+    }
+
+    function updateTimerUI() {
+      if (!session) return;
+      const pct = Math.max(0, (session.timeLeftMs / session.totalTimeMs) * 100);
+      const sec = Math.ceil(session.timeLeftMs / 1000);
+      const isLow = sec <= 15;
+
+      el.timerFill.style.width = `${pct}%`;
+      el.timerFill.classList.toggle("low", isLow);
+      el.timerText.textContent = `${sec}s`;
+      el.timerText.classList.toggle("low", isLow);
+
+      if (isLow && sec > 0 && sec !== lastTickSec && !session.locked) {
+        lastTickSec = sec;
+        sfx.tick();
+      }
+    }
+
+    function renderCurrentOrder() {
+      if (!session) return;
+      const order = session.orders[session.index];
+      el.playProgress.textContent = `${session.index + 1}/${session.orders.length}`;
+      el.ticketStreakBadge.textContent = `🔥 ${session.streak}`;
+      el.dispatchTicket.classList.remove("ticket-flash-ok", "ticket-flash-bad");
+
+      if (order.type === "time" || order.type === "flight") {
+        el.ticketTypeBadge.textContent = order.type === "flight" ? "FLIGHT TIME" : "TIME JUMP";
+        el.ticketRuleBadge.textContent = "STANDARD TIME";
+
+        const originClock = formatTime(order.originMins, state.settings.clock24);
+        const dividerText = order.type === "flight"
+          ? `✈️ +${order.flightHours}H FLIGHT`
+          : "↓ LOCAL TIME";
+
+        el.ticketBody.innerHTML = `
+          <div class="leg-box">
+            <div class="leg-city-wrap">
+              <div class="flag-xl">${order.origin.flag}</div>
+              <div class="leg-meta">
+                <div class="leg-role">ORIGIN</div>
+                <div class="leg-city">${order.origin.city}</div>
+                <div class="utc-pill">${formatUtc(order.origin.utc)}</div>
+              </div>
+            </div>
+            <div class="digital-clock">${originClock}</div>
+          </div>
+          <div class="route-divider">
+            <div class="route-line"></div>
+            <div class="route-chip">${dividerText}</div>
+            <div class="route-line"></div>
+          </div>
+          <div class="leg-box target">
+            <div class="leg-city-wrap">
+              <div class="flag-xl">${order.target.flag}</div>
+              <div class="leg-meta">
+                <div class="leg-role">DESTINATION</div>
+                <div class="leg-city">${order.target.city}</div>
+                <div class="utc-pill">${formatUtc(order.target.utc)}</div>
+              </div>
+            </div>
+            <div class="digital-clock target-q">${state.settings.clock24 ? "??:??" : "?:??"}</div>
+          </div>
+        `;
+      } else if (order.type === "dial") {
+        el.ticketTypeBadge.textContent = "DIAL CODE";
+        el.ticketRuleBadge.textContent = "CALLING CODE";
+        el.ticketBody.innerHTML = `
+          <div class="single-parcel-box">
+            <div class="parcel-flag-huge">${order.country.flag}</div>
+            <div class="parcel-country">${order.country.name}</div>
+            <div class="parcel-sub">CALLING CODE</div>
+          </div>
+        `;
+      } else {
+        el.ticketTypeBadge.textContent = "DOMAIN";
+        el.ticketRuleBadge.textContent = "PARCEL TAG";
+        el.ticketBody.innerHTML = `
+          <div class="single-parcel-box">
+            <div class="parcel-sub">DESTINATION HUB</div>
+            <div class="domain-tag">${order.emailTag}</div>
+          </div>
+        `;
+      }
+
+      // Render 2x2 Answer Grid
+      el.answerGrid.innerHTML = "";
+      order.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "btn-3d answer-btn";
+        btn.dataset.idx = String(idx);
+
+        if (order.type === "time" || order.type === "flight") {
+          const timeStr = formatTime(opt.wrappedMins, state.settings.clock24);
+          const pill = formatDayPill(opt.dayDelta);
+          btn.innerHTML = `<span>${timeStr}</span>${pill ? `<span class="day-pill">${pill}</span>` : ""}`;
+        } else if (order.type === "dial") {
+          btn.textContent = opt.label;
+        } else {
+          btn.classList.add("domain-opt");
+          btn.innerHTML = `<span class="answer-flag">${opt.flag}</span><span>${opt.name}</span>`;
+        }
+
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        el.answerGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, btnEl) {
+      if (!session || session.locked) return;
+      session.locked = true;
+
+      const order = session.orders[session.index];
+      const chosen = order.options[selectedIdx];
+      const allBtns = Array.from(el.answerGrid.querySelectorAll(".answer-btn"));
+
+      if (chosen.isCorrect) {
+        btnEl.classList.add("correct");
+        el.dispatchTicket.classList.add("ticket-flash-ok");
+        session.correct++;
+        session.streak++;
+        if (session.streak > session.maxStreak) session.maxStreak = session.streak;
+        if (session.streak > state.bestStreak) state.bestStreak = session.streak;
+
+        const streakBonus = session.streak >= 3 ? 5 : 0;
+        const gain = session.perOrderPay + streakBonus;
+        session.earnedCash += gain;
+        state.cash += gain;
+        el.playCash.textContent = `$${state.cash.toLocaleString()}`;
+        el.ticketStreakBadge.textContent = `🔥 ${session.streak}`;
+
+        sfx.stamp();
+        vibrate(18);
+      } else {
+        btnEl.classList.add("wrong");
+        el.dispatchTicket.classList.add("ticket-flash-bad");
+        session.streak = 0;
+        el.ticketStreakBadge.textContent = "🔥 0";
+
+        // Highlight the correct option
+        order.options.forEach((opt, i) => {
+          if (opt.isCorrect && allBtns[i]) {
+            allBtns[i].classList.add("correct");
+          }
+        });
+
+        sfx.error();
+        vibrate([30, 25, 30]);
+      }
+
+      saveState();
+
+      advanceTimeout = setTimeout(() => {
+        if (!session) return;
+        session.index++;
+        if (session.index >= session.orders.length) {
+          finishSession(false);
+        } else {
+          session.locked = false;
+          session.lastTickAt = performance.now();
+          renderCurrentOrder();
+        }
+      }, chosen.isCorrect ? 460 : 780);
+    }
+
+    function finishSession(timedOut) {
+      stopTimers();
+      if (!session) return;
+
+      const total = session.orders.length;
+      const passed = !timedOut && session.correct >= 6;
+
+      if (session.mode === "daily") {
+        const today = getLocalDateKey();
+        if (state.dailyCompletedDate !== today || session.correct > state.dailyBestScore) {
+          state.dailyCompletedDate = today;
+          state.dailyBestScore = session.correct;
+        }
+      } else if (passed) {
+        state.shiftLevel++;
+      }
+
+      saveState();
+      renderHome();
+
+      if (passed || (!timedOut && session.mode === "daily")) {
+        sfx.coin();
+        vibrate([20, 35, 25]);
+      } else {
+        sfx.error();
+      }
+
+      el.summaryTitle.textContent = timedOut
+        ? "TIME UP"
+        : (session.mode === "daily" ? "DAILY RUSH DONE" : (passed ? "SHIFT COMPLETE" : "SHIFT FAILED"));
+      el.summaryBadge.textContent = session.mode === "daily" ? "DAILY RUSH" : `SHIFT ${session.shiftNum}`;
+      el.sumCash.textContent = `+$${session.earnedCash.toLocaleString()}`;
+      el.sumAcc.textContent = `${session.correct}/${total}`;
+      el.sumStreak.textContent = `${session.maxStreak}`;
+
+      if (session.mode === "daily") {
+        el.btnSummaryNext.textContent = "REPLAY RUSH";
+      } else {
+        el.btnSummaryNext.textContent = passed ? `NEXT SHIFT ${state.shiftLevel}` : `RETRY SHIFT ${session.shiftNum}`;
+      }
+
+      el.modalSummary.classList.add("open");
+    }
+
+    /* ==================== SHARE HELPER ==================== */
+    function copyShareText() {
+      if (!session) return;
+      const label = session.mode === "daily" ? "Daily Rush" : `Shift ${session.shiftNum}`;
+      const text = `Time Zone Courier™ by Usman | ${label} | ${session.correct}/${session.orders.length} ⚡`;
+
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast("COPIED ✓");
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("COPIED ✓")).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    /* ==================== EVENT WIRING ==================== */
+    el.btnStartShift.addEventListener("click", () => startSession("shift"));
+    el.btnDailyRush.addEventListener("click", () => startSession("daily"));
+
+    el.btnBackHome.addEventListener("click", () => {
+      sfx.tap();
+      vibrate(10);
+      stopTimers();
+      session = null;
+      renderHome();
+      showScreen("home");
+    });
+
+    el.btnOpenFleetHome.addEventListener("click", () => {
+      sfx.tap();
+      vibrate(10);
+      renderFleet();
+      el.modalFleet.classList.add("open");
+    });
+
+    el.btnCloseFleet.addEventListener("click", () => {
+      sfx.tap();
+      el.modalFleet.classList.remove("open");
+    });
+
+    el.btnOpenSettings.addEventListener("click", () => {
+      sfx.tap();
+      vibrate(10);
+      renderSettings();
+      el.modalSettings.classList.add("open");
+    });
+
+    el.btnCloseSettings.addEventListener("click", () => {
+      sfx.tap();
+      el.modalSettings.classList.remove("open");
+    });
+
+    el.togTheme.addEventListener("click", () => {
+      state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+      renderSettings();
+      sfx.tap();
+      vibrate(10);
+    });
+
+    el.togClock.addEventListener("click", () => {
+      state.settings.clock24 = !state.settings.clock24;
+      saveState();
+      renderSettings();
+      updateLiveDeskClocks();
+      sfx.tap();
+      vibrate(10);
+    });
+
+    el.togSound.addEventListener("click", () => {
+      state.settings.sound = !state.settings.sound;
+      saveState();
+      renderSettings();
+      if (state.settings.sound) sfx.tap();
+      vibrate(10);
+    });
+
+    el.togHaptics.addEventListener("click", () => {
+      state.settings.haptics = !state.settings.haptics;
+      saveState();
+      renderSettings();
+      sfx.tap();
+      vibrate(15);
+    });
+
+    el.btnSummaryNext.addEventListener("click", () => {
+      el.modalSummary.classList.remove("open");
+      const nextMode = session ? session.mode : "shift";
+      startSession(nextMode);
+    });
+
+    el.btnSummaryFleet.addEventListener("click", () => {
+      sfx.tap();
+      renderFleet();
+      el.modalFleet.classList.add("open");
+    });
+
+    el.btnSummaryShare.addEventListener("click", () => {
+      sfx.tap();
+      vibrate(12);
+      copyShareText();
+    });
+
+    el.btnSummaryHome.addEventListener("click", () => {
+      sfx.tap();
+      el.modalSummary.classList.remove("open");
+      session = null;
+      renderHome();
+      showScreen("home");
+    });
+
+    // Close modals when tapping backdrop
+    [el.modalFleet, el.modalSettings].forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          sfx.tap();
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    function updateLiveDeskClocks() {
+      const now = new Date();
+      const utcMins = now.getUTCHours() * 60 + now.getUTCMinutes();
+      const secs = String(now.getUTCSeconds()).padStart(2, "0");
+      if (state.settings.clock24) {
+        el.liveUtcClock.textContent = `${formatTime(utcMins, true)}:${secs}`;
+      } else {
+        el.liveUtcClock.textContent = formatTime(utcMins, false);
+      }
+      el.hubIsb.textContent = formatTime(wrapMinutes(utcMins + 5 * 60), state.settings.clock24);
+      el.hubLon.textContent = formatTime(wrapMinutes(utcMins), state.settings.clock24);
+      el.hubTyo.textContent = formatTime(wrapMinutes(utcMins + 9 * 60), state.settings.clock24);
+    }
+
+    setInterval(updateLiveDeskClocks, 1000);
+
+    // Init
+    applyTheme();
+    renderHome();
+    renderSettings();
+  </script>
+</body>
+</html>
